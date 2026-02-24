@@ -1,0 +1,201 @@
+:root {
+    --color-bg-main: #050608;
+    --color-gold: #d4af37;
+    --color-gold-light: #fdf5e6;
+    --color-parchment: #f0e6d2;
+    --font-title: 'Cinzel Decorative', cursive;
+    --font-body: 'Cormorant Garamond', serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0; padding: 0;
+    background-color: var(--color-bg-main);
+    color: var(--color-parchment);
+    font-family: var(--font-body);
+    /* svh gère parfaitement la barre d'adresse iOS Safari */
+    min-height: 100svh; 
+    overflow-x: hidden;
+    /* Pour éviter le zoom automatique sur iPhone */
+    -webkit-text-size-adjust: 100%;
+}
+
+.sacred-geometry-bg {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at center, #121520 0%, #050608 100%);
+    opacity: 0.9; z-index: -1;
+    transition: opacity 0.5s ease;
+}
+
+/* --- SYSTÈME DE TRANSITIONS --- */
+.section-container {
+    display: none; 
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+    width: 100%;
+    min-height: 100svh;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+.section-container.active { display: flex; }
+.section-container.visible { opacity: 1; }
+.hidden-element { display: none !important; }
+
+/* --- EN-TÊTES GLOBAUX --- */
+header { text-align: center; margin-bottom: 30px; width: 100%; }
+header h1 { 
+    font-family: var(--font-title); color: var(--color-gold); 
+    font-size: clamp(2.2rem, 6vw, 3.5rem); margin: 0; 
+    text-transform: uppercase; letter-spacing: 3px; 
+}
+.separator { color: var(--color-gold); font-size: 1.5rem; text-align: center; margin: 10px 0;}
+.subtitle { font-size: clamp(1.1rem, 3vw, 1.2rem); font-style: italic; color: var(--color-gold-light); opacity: 0.8; text-align: center; margin-bottom: 0;}
+
+/* --- LE GARDIEN, RITUEL & TRONC DE LA VEUVE --- */
+.gate-content, .ritual-content {
+    text-align: center; width: 100%; max-width: 600px; padding: 50px;
+    background: rgba(10, 12, 18, 0.8);
+    border: 1px solid var(--color-gold);
+    box-shadow: 0 0 30px rgba(212, 175, 55, 0.1); border-radius: 8px;
+    margin: 0 auto;
+}
+.gate-content h2, .ritual-content h2 { 
+    font-family: var(--font-title); color: var(--color-gold); 
+    font-size: clamp(1.6rem, 4vw, 2.2rem); margin-top: 0; margin-bottom: 20px; 
+    text-transform: uppercase; letter-spacing: 2px;
+}
+.gate-content p, .ritual-content p { 
+    font-size: clamp(1.2rem, 3vw, 1.4rem); line-height: 1.6; margin-bottom: 30px; font-style: italic; 
+}
+
+/* Tronc de la Veuve */
+.widow-bag-img { width: 120px; margin-bottom: 20px; object-fit: contain; filter: drop-shadow(0 0 10px var(--color-gold)); }
+.btn-donation {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 15px 20px; font-family: var(--font-title); font-size: 1.1rem;
+    background: linear-gradient(45deg, #8b0000, #b22222);
+    color: var(--color-gold-light); border: 2px solid var(--color-gold); text-decoration: none;
+    text-transform: uppercase; letter-spacing: 1px; transition: all 0.3s ease;
+    margin-top: 10px; border-radius: 4px; width: 100%; max-width: 350px; text-align: center;
+}
+.btn-donation:hover { background: #d4af37; color: #8b0000; box-shadow: 0 0 20px rgba(212, 175, 55, 0.5); }
+
+/* Formulaires & Boutons */
+.input-group { display: flex; flex-direction: column; gap: 20px; align-items: center; width: 100%; }
+
+input[type="password"], input[type="text"] {
+    background: transparent; border: none; border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+    color: var(--color-gold-light); font-family: var(--font-body); font-size: clamp(1.2rem, 4vw, 1.5rem);
+    text-align: center; padding: 10px; outline: none; width: 100%; max-width: 100%; transition: all 0.3s ease;
+    border-radius: 0; /* iOS fix */
+}
+input[type="password"] { font-family: var(--font-title); letter-spacing: 5px; }
+input[type="text"]:focus, input[type="password"]:focus { border-bottom: 2px solid var(--color-gold); box-shadow: 0 10px 10px -10px rgba(212, 175, 55, 0.5); }
+
+button {
+    padding: 15px 30px; font-family: var(--font-title); font-size: clamp(0.9rem, 3vw, 1.2rem);
+    background: linear-gradient(45deg, #111, #222); color: var(--color-gold);
+    border: 1px solid var(--color-gold); cursor: pointer; transition: all 0.4s ease;
+    text-transform: uppercase; letter-spacing: 2px; border-radius: 4px; width: 100%; max-width: 350px;
+}
+button:hover:not(:disabled) { background: var(--color-gold); color: #000; box-shadow: 0 0 20px rgba(212, 175, 55, 0.5); }
+button:disabled { border-color: #333; color: #555; cursor: not-allowed; background: #0a0a0a; }
+
+.btn-secondary { background: transparent; border: 1px dashed var(--color-gold); font-size: 0.9rem; margin-top: 20px;}
+
+/* Animation de pulsation */
+@keyframes breathing {
+    0% { box-shadow: 0 0 10px rgba(212, 175, 55, 0.2); transform: scale(1); }
+    50% { box-shadow: 0 0 25px rgba(212, 175, 55, 0.6); transform: scale(1.02); }
+    100% { box-shadow: 0 0 10px rgba(212, 175, 55, 0.2); transform: scale(1); }
+}
+.btn-ready { animation: breathing 3s infinite ease-in-out; border-color: var(--color-gold-light); }
+
+/* --- L'ORACLE --- */
+.main-container { justify-content: flex-start; padding-top: 40px; }
+
+.ritual-controls {
+    margin: 0 auto 40px auto; padding: 30px; background: rgba(10, 12, 18, 0.8);
+    border: 1px solid var(--color-gold); display: flex; flex-direction: column;
+    align-items: center; gap: 25px; width: 100%; max-width: 800px; border-radius: 8px;
+    transition: opacity 1s ease;
+}
+
+.question-container { width: 100%; text-align: center; }
+.question-container label { font-family: var(--font-title); color: var(--color-gold); display: block; margin-bottom: 15px; font-size: 1.2rem;}
+.privacy-notice { font-size: 0.95rem !important; color: rgba(212, 175, 55, 0.7); margin-top: 15px; font-style: italic; }
+
+.control-group { display: flex; gap: 15px; align-items: center; justify-content: center; flex-wrap: wrap; width: 100%;}
+select { padding: 12px; font-family: var(--font-body); font-size: 1.2rem; background: #000; color: var(--color-gold); border: 1px solid var(--color-gold); border-radius: 4px; max-width: 100%; width: 100%; text-align: center;}
+
+/* Affichage de l'intention */
+#intention-display { text-align: center; margin: 20px auto 40px auto; padding: 20px; border-top: 1px solid rgba(212, 175, 55, 0.3); border-bottom: 1px solid rgba(212, 175, 55, 0.3); width: 100%; max-width: 800px; animation: fadeIn 1.5s ease; }
+.intention-label { font-family: var(--font-title); color: var(--color-gold); font-size: 1rem; margin: 0 0 10px 0; opacity: 0.7; text-transform: uppercase; }
+#intention-text { font-size: clamp(1.4rem, 4vw, 1.8rem); color: var(--color-gold-light); font-style: italic; margin: 0; word-wrap: break-word;}
+
+/* --- PLATEAU DE CARTES (GRILLE 100% RESPONSIVE) --- */
+.cards-layout { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+    gap: 30px; width: 100%; max-width: 1800px; padding: 20px; 
+    justify-items: center; perspective: 1000px; margin: 0 auto; 
+}
+
+.flip-card {
+    background-color: transparent; width: 100%; max-width: 340px;
+    height: 600px;
+    perspective: 1000px; opacity: 0; animation: fadeIn 0.8s forwards ease-out;
+}
+@keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
+
+.flip-card-inner { position: relative; width: 100%; height: 100%; transition: transform 1s cubic-bezier(0.175, 0.885, 0.32, 1.275); transform-style: preserve-3d; }
+.flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+.flip-card-front, .flip-card-back { position: absolute; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; border: 2px solid var(--color-gold); border-radius: 8px; overflow: hidden; }
+.flip-card-front { background: #000; }
+.flip-card-front img { width: 100%; height: 100%; object-fit: cover; }
+
+.flip-card-back { background: linear-gradient(to bottom, #141824, #050608); transform: rotateY(180deg); display: flex; flex-direction: column; }
+.card-position-header { background: rgba(212, 175, 55, 0.15); color: var(--color-gold); font-family: var(--font-title); font-size: 0.8rem; text-transform: uppercase; padding: 8px; text-align: center; border-bottom: 1px solid var(--color-gold); }
+
+.card-image-container {
+    width: 100%; height: 50%; background: #000; display: flex; justify-content: center; align-items: center;
+    border-bottom: 2px solid var(--color-gold); padding: 5px; flex-shrink: 0;
+}
+.card-image-container img { width: 100%; height: 100%; object-fit: contain; }
+
+.card-content { padding: 15px; text-align: center; display: flex; flex-direction: column; justify-content: flex-start; flex-grow: 1; overflow: hidden;}
+.card-content h3 { font-family: var(--font-title); color: var(--color-gold); margin: 0 0 10px 0; font-size: 1.1rem; }
+.card-content p { font-size: 1.15rem; line-height: 1.4; margin: 0; font-style: italic; overflow-y: auto; color: #ccd6f6; padding-right: 5px;}
+.card-content p::-webkit-scrollbar { width: 4px; }
+.card-content p::-webkit-scrollbar-thumb { background: var(--color-gold); border-radius: 2px;}
+
+/* --- BOUTON FLOTTANT DONATION --- */
+.floating-donation-btn {
+    position: fixed; bottom: 30px; right: 30px; width: 70px; height: 70px;
+    background: rgba(10, 12, 18, 0.9); border: 2px solid var(--color-gold); border-radius: 50%;
+    display: flex; justify-content: center; align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5); transition: all 0.3s ease; z-index: 100;
+}
+.floating-donation-btn img { width: 40px; height: 40px; object-fit: contain; filter: drop-shadow(0 0 5px var(--color-gold)); }
+.floating-donation-btn:hover { transform: scale(1.1); box-shadow: 0 0 25px rgba(212, 175, 55, 0.6); background: var(--color-gold); }
+.floating-donation-btn:hover img { filter: brightness(0) invert(1); }
+
+/* --- ADAPTATION MOBILE (IPHONE 17 PRO MAX & AUTRES) --- */
+@media (max-width: 768px) {
+    /* Maintien des bordures dorées pour l'élégance même sur mobile */
+    .gate-content, .ritual-content { padding: 30px 15px; width: 95%; max-width: 420px; border-radius: 8px;}
+    .ritual-controls { padding: 25px 15px; width: 95%; max-width: 420px; border-radius: 8px;}
+    
+    .control-group { flex-direction: column; width: 100%; }
+    button { padding: 15px 10px; width: 100%; max-width: 100%;}
+    
+    .cards-layout { padding: 10px; gap: 20px; grid-template-columns: 1fr; max-width: 400px;}
+    /* Hauteur optimisée pour ne pas déborder sur les téléphones */
+    .flip-card { height: clamp(500px, 75vh, 600px); } 
+    
+    .floating-donation-btn { bottom: 20px; right: 20px; width: 55px; height: 55px; }
+    .floating-donation-btn img { width: 30px; height: 30px; }
+}
